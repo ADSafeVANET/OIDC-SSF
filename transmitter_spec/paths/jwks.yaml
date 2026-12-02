@@ -1,0 +1,32 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+get:
+  tags:
+    - Transmitter
+  summary: The JSON Web Key Set of the Event Transmitter.
+  description: |-
+    [Spec](https://datatracker.ietf.org/doc/html/rfc7517)
+  operationId: jwks_json
+  responses:
+    200:
+      description: |-
+        [Spec](https://www.rfc-editor.org/rfc/rfc8936.html#name-polling-http-response)
+      content:
+        application/json:
+          schema:
+            type: object
+            example: {
+              "keys": [
+                {
+                  "alg": "ES256",
+                  "crv": "P-256",
+                  "kid": "transmitter-ES256-001",
+                  "kty": "EC",
+                  "x": "Js-Hzhls17UL1JI2EL0AB6Ta2B282me2niBGc0s1-Lo",
+                  "y": "PCsSWYCixwZgEyYKbGDFpzaooP6_Z-4CEfV62cbNBQw"
+                }
+              ]
+            }

@@ -1,0 +1,33 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+description: |-
+  [Spec](https://www.rfc-editor.org/rfc/rfc9493)
+
+  The Phone Number Identifier Format identifies a subject using a
+  telephone number.  Subject Identifiers in this format MUST contain a
+  "phone_number" member whose value is a string containing the full
+  telephone number of the subject, including international dialing
+  prefix, formatted according to E.164
+  [E.164](https://www.itu.int/rec/T-REC-E.164).
+  The "phone_number" member is REQUIRED and MUST NOT be null or empty.
+  The Phone Number Identifier Format is identified by the name "phone_number".
+properties:
+  format:
+    default: phone_number
+    enum:
+      - phone_number
+    title: Format
+    type: string
+  # TODO: pattern this
+  phone_number:
+    type: string
+    example: "+12065550100"
+    title: Phone Number
+required:
+  - format
+  - phone_number
+title: PhoneNumber
+type: object

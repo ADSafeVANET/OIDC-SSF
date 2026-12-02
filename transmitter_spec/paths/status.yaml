@@ -1,0 +1,96 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+get:
+  tags:
+    - StreamManagement
+  summary: Request to get the status of an Event Stream
+  description: |-
+    [Spec](https://github.com/openid/sharedsignals/blob/main/SSF_1.1/openid-sharedsignals-framework-1_1.md)
+
+    An Event Receiver checks the current status of an event stream by making an
+    HTTP GET request to the stream’s Status Endpoint.
+  operationId: get_status
+  security:
+    - BearerAuth: [ ]
+  parameters:
+    - $ref: '../openapi.yaml#/components/parameters/stream_id'
+    - $ref: '../openapi.yaml#/components/parameters/subject'
+  responses:
+    200:
+      description: |-
+        On receiving a valid request the Event Transmitter responds with a 200
+        OK response containing a JSON object with an attribute status
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/StreamStatus'
+    401:
+      $ref: '../openapi.yaml#/components/responses/Unauthorized'
+    403:
+      description: The Event Receiver is not allowed to read this stream's status.
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/Error'
+    404:
+      description: |-
+        There is no Event Stream configured for this Event Receiver,
+        or the Subject specified is invalid or
+        the Receiver is not authorized to get status for the specified Subject.
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/Error'
+
+post:
+  tags:
+    - StreamManagement
+  summary: Request to update an Event Stream's status
+  description: |-
+    [Spec](https://github.com/openid/sharedsignals/blob/main/SSF_1.1/openid-sharedsignals-framework-1_1.md)
+
+    An Event Receiver updates the current status of a stream by making an HTTP
+    POST request to the Status Endpoint.
+  operationId: update_status
+  security:
+    - BearerAuth: [ ]
+  requestBody:
+    description: Request parameters
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: '../openapi.yaml#/components/schemas/UpdateStreamStatus'
+
+  responses:
+    200:
+      description: Event Stream status successfully updated
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/UpdateStreamStatus'
+    202:
+      description: |-
+        SSF 1.1 response when the update request is accepted but not processed.
+        This demo currently does not return 202.
+    400:
+      $ref: '../openapi.yaml#/components/responses/BadRequest'
+    401:
+      $ref: '../openapi.yaml#/components/responses/Unauthorized'
+    403:
+      description: 'The Event Receiver is not allowed to update the stream status.'
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/Error'
+    404:
+      description: |-
+        There is no Event Stream configured for this Event Receiver,
+        or an invalid Subject is specified.
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/Error'

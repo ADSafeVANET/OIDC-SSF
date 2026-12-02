@@ -1,0 +1,29 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+type: object
+example:
+  stream_id: "f67e39a0a4d34d56b3aa1bc4cff0069f"
+  subject:
+    format: email
+    email: "reginold@popular-app.com"
+  verified: true
+required:
+  - stream_id
+  - subject
+properties:
+  stream_id:
+    type: string
+    description: Identifies the stream to which the subject is being added.
+  subject:
+    allOf:
+      - $ref: "../openapi.yaml#/components/schemas/Subject"
+      - description: "REQUIRED. A Subject claim identifying the subject to be added."
+  verified:
+    type: boolean
+    description: |-
+      OPTIONAL. A boolean value; when true, it indicates that the Event Receiver has verified the Subject claim.
+      When false, it indicates that the Event Receiver has not verified the Subject claim.
+      If omitted, Event Transmitters SHOULD assume that the subject has been verified.

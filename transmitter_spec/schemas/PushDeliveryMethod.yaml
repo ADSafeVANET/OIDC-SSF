@@ -1,0 +1,27 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+type: object
+example:
+  method: urn:ietf:rfc:8935
+  endpoint_url: https://receiver.example.com/push
+required:
+  - method
+  - endpoint_url
+properties:
+  method:
+    default: "urn:ietf:rfc:8935"
+    type: string
+    enum:
+      - "urn:ietf:rfc:8935"
+  endpoint_url:
+    type: string
+    description: The URL where events are pushed through HTTP POST. This is set by the Receiver.
+    format: uri
+  authorization_header:
+    type: string
+    description: |-
+      The HTTP Authorization header that the Transmitter MUST set with each event delivery,
+      if the configuration is present. The value is optional and it is set by the Receiver.

@@ -1,0 +1,33 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+post:
+  tags:
+    - StreamManagement
+  summary: Request that a verification event be sent over an Event Stream
+  operationId: verification_request
+  security:
+    - BearerAuth: [ ]
+  requestBody:
+    description: Optional request parameters
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../openapi.yaml#/components/schemas/VerificationParameters"
+  responses:
+    204:
+      description: |
+        Request for verification event was successfully received. A
+        successful response from a POST to the Verification Endpoint does
+        not indicate that the verification event was transmitted
+        successfully, only that the Event Transmitter has transmitted the
+        event or will do so at some point in the future.
+    400:
+      $ref: '../openapi.yaml#/components/responses/BadRequest'
+    401:
+      $ref: '../openapi.yaml#/components/responses/Unauthorized'
+    429:
+      $ref: '../openapi.yaml#/components/responses/TooManyRequests'

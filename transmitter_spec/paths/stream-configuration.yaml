@@ -1,0 +1,185 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+get:
+  tags:
+    - StreamManagement
+  summary: Request to retrieve the configuration of an event stream
+  description: |-
+    [Spec](https://github.com/openid/sharedsignals/blob/main/SSF_1.1/openid-sharedsignals-framework-1_1.md)
+
+    An Event Receiver gets a stream configuration with GET. Include stream_id
+    for one configuration; without it, SSF 1.1 requires a list. This demo
+    currently creates one stream per bearer token and does not return an empty
+    list after that stream has been deleted.
+  security:
+    - BearerAuth: [ ]
+  parameters:
+    - name: stream_id
+      in: query
+      required: false
+      description: Identifies a stream. Omit to retrieve all streams for this Receiver.
+      schema:
+        type: string
+  responses:
+    200:
+      description: A configuration object, or a list when stream_id is omitted.
+      content:
+        application/json:
+          schema:
+            oneOf:
+              - $ref: "../openapi.yaml#/components/schemas/StreamConfiguration"
+              - type: array
+                items:
+                  $ref: "../openapi.yaml#/components/schemas/StreamConfiguration"
+    401:
+      $ref: '../openapi.yaml#/components/responses/Unauthorized'
+    403:
+      description: "The Event Receiver is not allowed to read the stream configuration."
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/Error'
+    404:
+      description: "There is no Event Stream configured for this Event Receiver."
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/Error'
+post:
+  tags:
+    - StreamManagement
+  summary: Legacy demo update; SSF 1.1 stream creation is not implemented
+  description: |-
+    SSF 1.1 defines POST on the Configuration Endpoint to create a stream and
+    return 201 Created. This demo does not implement stream creation there:
+    its non-standard /register endpoint creates one demo stream per bearer
+    token. This legacy POST updates the full configuration of that existing
+    stream and returns 200 OK; it is not the SSF 1.1 POST operation.
+
+    Use PATCH for partial updates or PUT to replace receiver-supplied
+    configuration properties.
+  security:
+    - BearerAuth: [ ]
+  requestBody:
+    description: Request parameters
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../openapi.yaml#/components/schemas/StreamConfiguration"
+  responses:
+    200:
+      description: The Event Stream's updated configuration
+      content:
+        application/json:
+          schema:
+             $ref: "../openapi.yaml#/components/schemas/StreamConfiguration"
+    400:
+      $ref: '../openapi.yaml#/components/responses/BadRequest'
+    401:
+      $ref: '../openapi.yaml#/components/responses/Unauthorized'
+    403:
+      description: "The Event Receiver is not allowed to update the stream configuration."
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/Error'
+    404:
+      description: "There is no Event Stream configured for this Event Receiver."
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/Error'
+patch:
+  tags:
+    - StreamManagement
+  summary: Partially update an Event Stream configuration (SSF 1.1)
+  description: |-
+    Applies receiver-supplied properties from the request to the existing
+    stream. The stream_id is required. Omitted properties are unchanged;
+    transmitter-supplied properties, if present, must match their current
+    values.
+  operationId: stream_patch
+  security:
+    - BearerAuth: [ ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../openapi.yaml#/components/schemas/StreamConfiguration"
+  responses:
+    200:
+      description: The updated Event Stream configuration
+      content:
+        application/json:
+          schema:
+            $ref: "../openapi.yaml#/components/schemas/StreamConfiguration"
+    400:
+      $ref: '../openapi.yaml#/components/responses/BadRequest'
+    401:
+      $ref: '../openapi.yaml#/components/responses/Unauthorized'
+    404:
+      $ref: '../openapi.yaml#/components/responses/NotFound'
+put:
+  tags:
+    - StreamManagement
+  summary: Replace receiver-supplied configuration properties (SSF 1.1)
+  description: |-
+    Replaces the receiver-supplied configuration properties of the existing
+    stream. The stream_id is required. Omitted receiver-supplied properties are
+    cleared; transmitter-supplied properties, if present, must match their
+    current values.
+  operationId: stream_put
+  security:
+    - BearerAuth: [ ]
+  requestBody:
+    required: true
+    content:
+      application/json:
+        schema:
+          $ref: "../openapi.yaml#/components/schemas/StreamConfiguration"
+  responses:
+    200:
+      description: The replaced Event Stream configuration
+      content:
+        application/json:
+          schema:
+            $ref: "../openapi.yaml#/components/schemas/StreamConfiguration"
+    400:
+      $ref: '../openapi.yaml#/components/responses/BadRequest'
+    401:
+      $ref: '../openapi.yaml#/components/responses/Unauthorized'
+    404:
+      $ref: '../openapi.yaml#/components/responses/NotFound'
+delete:
+  tags:
+    - StreamManagement
+  summary: Request to remove the configuration of an event stream
+  description: |-
+    An Event Receiver removes the configuration of a stream by making an HTTP DELETE request to the Configuration
+    Endpoint. The request MUST identify stream_id. On success, the Event
+    Transmitter responds with 204 No Content.
+  security:
+    - BearerAuth: [ ]
+  parameters:
+    - name: stream_id
+      in: query
+      required: true
+      description: Identifies the stream to delete.
+      schema:
+        type: string
+  responses:
+    204:
+      description: The Event Stream was deleted.
+    401:
+      $ref: '../openapi.yaml#/components/responses/Unauthorized'
+    403:
+      description: "The Event Receiver is not allowed to update the stream configuration."
+      content:
+        application/json:
+          schema:
+            $ref: '../openapi.yaml#/components/schemas/Error'

@@ -1,0 +1,85 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+type: object
+title: 'Transmitter Configuration Response'
+description: |
+  Transmitters have metadata describing their configuration.
+  [OpenID Spec](https://github.com/openid/sharedsignals/blob/main/SSF_1.1/openid-sharedsignals-framework-1_1.md)
+required:
+  - issuer
+properties:
+  spec_version:
+    type: string
+    description: |-
+      OPTIONAL. Identifies the SSF specification draft or final version
+      implemented by the Transmitter.
+    example: 1_1
+  issuer:
+    type: string
+    description: |
+      URL using the https scheme with no query or fragment component that the Transmitter asserts as its
+      Issuer Identifier.
+      This MUST be identical to the iss claim value in Security Event Tokens issued from this Transmitter.
+    format: uri
+    example: https://most-secure.com
+  jwks_uri:
+    type: string
+    description: |
+      URL of the Transmitter's [JSON Web Key Set](https://www.rfc-editor.org/rfc/rfc7517)
+      document. This contains the signing key(s) the Receiver uses to validate signatures from the Transmitter.
+    format: uri
+    example: https://transmitter.most-secure.com/jwks.json
+  delivery_methods_supported:
+    type: array
+    items:
+      type: string
+      format: uri
+    description: 'List of supported delivery method URIs. Recommended.'
+    example: [
+        'urn:ietf:rfc:8935',
+        'urn:ietf:rfc:8936'
+    ]
+  configuration_endpoint:
+    type: string
+    format: uri
+    description: 'The URL of the Configuration Endpoint.'
+    example: 'https://transmitter.most-secure.com/stream'
+  status_endpoint:
+    type: string
+    format: uri
+    description: 'The URL of the Status Endpoint.'
+    example: 'https://transmitter.most-secure.com/status'
+  add_subject_endpoint:
+    type: string
+    format: uri
+    description: 'The URL of the Add Subject Endpoint.'
+    example: 'https://transmitter.most-secure.com/add-subject'
+  remove_subject_endpoint:
+    type: string
+    format: uri
+    description: 'The URL of the Remove Subject Endpoint.'
+    example: 'https://transmitter.most-secure.com/remove-subject'
+  verification_endpoint:
+    type: string
+    format: uri
+    description: 'The URL of the Verification Endpoint.'
+    example: 'https://transmitter.most-secure.com/verification'
+  critical_subject_members:
+    type: array
+    items:
+      type: string
+    description: |
+      List of member names in a Complex Subject which, if present in a Subject Member in an event,
+      MUST be interpreted by a Receiver.
+    example: [ 'tenant', 'user' ]
+  authorization_schemes:
+    type: array
+    items:
+      type: object
+      additionalProperties: true
+  default_subjects:
+    type: string
+    enum: [ ALL, NONE ]

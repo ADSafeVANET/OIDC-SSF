@@ -1,0 +1,114 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+type: object
+title: "Event Stream Configuration"
+description: |
+  JSON object describing an Event Stream's configuration
+  [SSF 1.1 draft](https://github.com/openid/sharedsignals/blob/main/SSF_1.1/openid-sharedsignals-framework-1_1.md)
+required:
+  - stream_id
+properties:
+  stream_id:
+    type: string
+    description: Transmitter-generated identifier of the stream.
+  description:
+    type: string
+  inactivity_timeout:
+    type: integer
+    readOnly: true
+    description: |-
+      Transmitter-supplied, optional refreshable inactivity timeout in seconds,
+      as defined by SSF 1.1. This demo advertises the property but does not
+      enforce automatic stream expiration.
+  iss:
+    type: string
+    description: |-
+      Read-Only.
+      A URL using the https scheme with no query or fragment component that the Transmitter asserts as its Issuer
+      Identifier. This MUST be identical to the iss Claim value in Security Event Tokens issued from this Transmitter.
+    format: uri
+    example: "https://most-secure.com"
+  aud:
+    oneOf:
+      - type: string
+        format: uri
+      - type: array
+        items:
+          type: string
+          format: uri
+    description: |-
+      Read-Only.
+      A string or an array of strings containing an audience claim as defined in
+      [JSON Web Token (JWT)](https://www.rfc-editor.org/rfc/rfc7519) that identifies
+      the Event Receiver(s) for the Event Stream. This property cannot be updated. If multiple Receivers are specified
+      then the Transmitter SHOULD know that these Receivers are the same entity.
+    example: "https://popular-app.com"
+  events_supported:
+    type: array
+    items:
+      type: string
+      format: uri
+    description: |-
+      Read-Only.
+      An array of URIs identifying the set of events supported by the Transmitter for this Receiver.
+      If omitted, Event Transmitters SHOULD make this set available to the Event Receiver via some other means
+      (e.g. publishing it in online documentation).
+    example: [
+        "https://schemas.openid.net/secevent/caep/event-type/session-revoked",
+        "https://schemas.openid.net/secevent/risc/event-type/credential-compromise"
+    ]
+  events_requested:
+    type: array
+    items:
+      type: string
+      format: uri
+    description: |-
+      Read-Write.
+      An array of URIs identifying the set of events that the Receiver requested.
+      A Receiver SHOULD request only the events that it understands and can act on.
+      The array SHOULD NOT be empty.
+    example: [
+      "https://schemas.openid.net/secevent/risc/event-type/credential-compromise"
+    ]
+  events_delivered:
+    type: array
+    items:
+      type: string
+      format: uri
+    description: |-
+      Read-Only.
+      The event URIs the Transmitter MUST include in the stream. This is a subset
+      of the intersection of events_supported and events_requested. The Receiver
+      MUST rely on this value to know which event types to expect.
+    example: [
+      "https://schemas.openid.net/secevent/risc/event-type/credential-compromise"
+    ]
+  delivery:
+    example:
+      method: urn:ietf:rfc:8936
+      endpoint_url: null
+    description: |-
+      Read-Write.
+      A required JSON object specifying the SET delivery method. Its method URI
+      is defined by the SSF 1.1 draft.
+    oneOf:
+      - $ref: "../openapi.yaml#/components/schemas/PushDeliveryMethod"
+      - $ref: "../openapi.yaml#/components/schemas/PollDeliveryMethod"
+    discriminator:
+      propertyName: method
+  min_verification_interval:
+    type: integer
+    description: |-
+      Read-Only.
+      An integer indicating the minimum amount of time in seconds that must pass in between verification requests.
+      If an Event Receiver submits verification requests more frequently than this, the Event Transmitter MAY respond
+      with a 429 status code. An Event Transmitter SHOULD NOT respond with a 429 status code if an Event Receiver is not
+      exceeding this frequency.
+  format:
+    type: string
+    description: |-
+      Legacy demo extension; format is not a Stream Configuration property
+      defined by SSF 1.1.

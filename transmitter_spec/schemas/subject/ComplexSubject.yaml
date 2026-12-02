@@ -1,0 +1,50 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+description: |-
+  [Spec](https://github.com/openid/sharedsignals/blob/main/SSF_1.1/openid-sharedsignals-framework-1_1.md)
+
+  A Complex Subject Member has a name and a value that is a JSON object that
+  has one or more Simple Subject Members. All members within a Complex Subject
+  MUST represent attributes of the same Subject Principal.
+  As a whole, the Complex Subject MUST refer to exactly one Subject Principal.
+additionalProperties:
+  $ref: '../../openapi.yaml#/components/schemas/SimpleSubject'
+minProperties: 2
+properties:
+  format:
+    type: string
+    enum: [complex]
+    description: Identifies this object as a Complex Subject.
+  application:
+    allOf:
+      - $ref: '../../openapi.yaml#/components/schemas/SimpleSubject'
+      - description: A Subject Identifier that identifies an application.
+  device:
+    allOf:
+      - $ref: '../../openapi.yaml#/components/schemas/SimpleSubject'
+      - description: A Subject Identifier that identifies a device.
+  group:
+    allOf:
+      - $ref: '../../openapi.yaml#/components/schemas/SimpleSubject'
+      - description: A Subject Identifier that identifies a group.
+  org_unit:
+    allOf:
+      - $ref: '../../openapi.yaml#/components/schemas/SimpleSubject'
+      - description: A Subject Identifier that identifies an organizational unit.
+  session:
+    allOf:
+      - $ref: '../../openapi.yaml#/components/schemas/SimpleSubject'
+      - description: A Subject Identifier that identifies a session.
+  tenant:
+    allOf:
+      - $ref: '../../openapi.yaml#/components/schemas/SimpleSubject'
+      - description: A Subject Identifier that identifies a tenant.
+  user:
+    allOf:
+      - $ref: '../../openapi.yaml#/components/schemas/SimpleSubject'
+      - description: A Subject Identifier that identifies a user.
+title: ComplexSubject
+type: object

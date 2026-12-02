@@ -1,0 +1,21 @@
+{
+  "stream_id": "demo-stream",
+  "aud": "https://popular-app.com",
+  "delivery": {
+    "endpoint_url": "https://transmitter.most-secure.com/poll",
+    "method": "urn:ietf:rfc:8936"
+  },
+  "events_supported": [
+    "https://schemas.openid.net/secevent/caep/event-type/session-revoked",
+    "https://schemas.openid.net/secevent/risc/event-type/credential-compromise"
+  ],
+  "events_requested": [
+    "https://schemas.openid.net/secevent/risc/event-type/credential-compromise"
+  ],
+  "events_delivered": [
+    "https://schemas.openid.net/secevent/risc/event-type/credential-compromise"
+  ],
+  "format": "email",
+  "iss": "https://most-secure.com/",
+  "min_verification_interval": 60
+}

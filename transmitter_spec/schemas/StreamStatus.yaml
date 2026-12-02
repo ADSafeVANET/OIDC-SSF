@@ -1,0 +1,47 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+type: object
+properties:
+  stream_id:
+    type: string
+    description: Identifies the event stream.
+  reason:
+    type: string
+    description: Optional explanation of the current status.
+  status:
+    type: string
+    example: disabled
+    enum:
+      - enabled
+      - paused
+      - disabled
+    description: |-
+      REQUIRED. The status of the stream. Values can be one of:
+
+      enabled:
+        The Transmitter MUST transmit events over the stream,
+        according to the stream’s configured delivery method.
+
+      paused:
+        The Transmitter MUST NOT transmit events over the stream.
+        The Transmitter SHOULD hold events and SHOULD transmit them when the
+        stream becomes enabled, but MAY drop held events. If it holds successive
+        events affecting the same Subject Principal, it MUST preserve generation
+        order or send only the latest events that do not depend on earlier events.
+
+      disabled:
+        The Transmitter MUST NOT transmit events over the stream,
+        and MUST NOT hold them for later transmission.
+  subject:
+    allOf:
+      - $ref: '../openapi.yaml#/components/schemas/Subject'
+    description: |-
+      Demo extension: optional Subject scope. SSF 1.1 status requests use
+      stream_id, status, and reason.
+    example: {'format': 'email', 'email': 'reginold@popular-app.com'}
+required:
+  - stream_id
+  - status

@@ -1,0 +1,22 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+type: object
+required:
+  - stream_id
+properties:
+  stream_id:
+    type: string
+    description: Identifies the stream being verified.
+  state:
+    type: string
+    description: |
+      OPTIONAL. An arbitrary string that the Event Transmitter
+      MUST echo back to the Event Receiver in the verification
+      event’s payload. Event Receivers MAY use the value of this
+      parameter to correlate a verification event with a
+      verification request. If the verification event is
+      initiated by the transmitter then this parameter MUST not
+      be set.

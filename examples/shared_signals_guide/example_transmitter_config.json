@@ -1,0 +1,17 @@
+{
+  "spec_version": "1_1",
+  "configuration_endpoint": "https://transmitter.most-secure.com/stream",
+  "add_subject_endpoint": "https://transmitter.most-secure.com/add-subject",
+  "remove_subject_endpoint": "https://transmitter.most-secure.com/remove-subject",
+  "verification_endpoint": "https://transmitter.most-secure.com/verification",
+  "status_endpoint": "https://transmitter.most-secure.com/status",
+  "issuer": "https://most-secure.com/",
+  "jwks_uri": "https://transmitter.most-secure.com/jwks.json",
+  "delivery_methods_supported": [
+    "urn:ietf:rfc:8935",
+    "urn:ietf:rfc:8936"
+  ],
+  "critical_subject_members": [
+    "user"
+  ]
+}

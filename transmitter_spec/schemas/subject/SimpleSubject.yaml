@@ -1,0 +1,18 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+oneOf:
+  - $ref: '../../openapi.yaml#/components/schemas/Account'
+  - $ref: '../../openapi.yaml#/components/schemas/DID'
+  - $ref: '../../openapi.yaml#/components/schemas/Email'
+  - $ref: '../../openapi.yaml#/components/schemas/IssSub'
+  - $ref: '../../openapi.yaml#/components/schemas/JwtID'
+  - $ref: '../../openapi.yaml#/components/schemas/Opaque'
+  - $ref: '../../openapi.yaml#/components/schemas/PhoneNumber'
+  - $ref: '../../openapi.yaml#/components/schemas/SamlAssertionID'
+  - $ref: '../../openapi.yaml#/components/schemas/IPAddresses'
+discriminator:
+  propertyName: format
+title: Simple Subject

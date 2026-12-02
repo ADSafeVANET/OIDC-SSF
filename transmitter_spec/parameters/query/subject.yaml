@@ -1,0 +1,15 @@
+# Copyright (c) 2021 Cisco Systems, Inc. and its affiliates
+# All rights reserved.
+# Use of this source code is governed by a BSD 3-Clause License
+# that can be found in the LICENSE file.
+
+name: subject
+in: query
+description: |-
+  Demo extension: optional subject scope for the stream status request.
+  This parameter is not defined by SSF 1.1.
+  Content is a string-encoded json representation of a Subject
+  (see Subject schema)
+schema:
+  type: string
+  example: {"user": {"format": "email", "email": "reginold@popular-app.com"}}
