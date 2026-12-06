@@ -61,6 +61,11 @@ def test_register(client: FlaskClient) -> None:
     EventType.opt_out_effective,
     EventType.recovery_activated,
     EventType.recovery_information_changed,
+    EventType.device_compromise,
+    EventType.bus_authentication_anomaly,
+    EventType.ids_security_event,
+    EventType.v2x_misbehavior_notice,
+    EventType.credential_expiring,
 ])
 def test_trigger_event(client: FlaskClient, subject: Subject,
                        event_type: EventType) -> None:

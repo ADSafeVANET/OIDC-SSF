@@ -1,0 +1,181 @@
+{
+  "native_event_claim_median_bytes": 73,
+  "events": [
+    {
+      "event_type": "session-revoked",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/caep/event-type/session-revoked",
+      "jwt_bytes": 780,
+      "payload_json_bytes": 453,
+      "event_claim_json_bytes": 135
+    },
+    {
+      "event_type": "token-claims-change",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/caep/event-type/token-claims-change",
+      "jwt_bytes": 835,
+      "payload_json_bytes": 494,
+      "event_claim_json_bytes": 172
+    },
+    {
+      "event_type": "credential-change",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/caep/event-type/credential-change",
+      "jwt_bytes": 859,
+      "payload_json_bytes": 512,
+      "event_claim_json_bytes": 192
+    },
+    {
+      "event_type": "assurance-level-change",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/caep/event-type/assurance-level-change",
+      "jwt_bytes": 906,
+      "payload_json_bytes": 547,
+      "event_claim_json_bytes": 222
+    },
+    {
+      "event_type": "device-compliance-change",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/caep/event-type/device-compliance-change",
+      "jwt_bytes": 876,
+      "payload_json_bytes": 525,
+      "event_claim_json_bytes": 198
+    },
+    {
+      "event_type": "account-purged",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/account-purged",
+      "jwt_bytes": 696,
+      "payload_json_bytes": 390,
+      "event_claim_json_bytes": 73
+    },
+    {
+      "event_type": "account-disabled",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/account-disabled",
+      "jwt_bytes": 727,
+      "payload_json_bytes": 413,
+      "event_claim_json_bytes": 94
+    },
+    {
+      "event_type": "account-enabled",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/account-enabled",
+      "jwt_bytes": 698,
+      "payload_json_bytes": 391,
+      "event_claim_json_bytes": 73
+    },
+    {
+      "event_type": "identifier-changed",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/identifier-changed",
+      "jwt_bytes": 702,
+      "payload_json_bytes": 394,
+      "event_claim_json_bytes": 73
+    },
+    {
+      "event_type": "identifier-recycled",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/identifier-recycled",
+      "jwt_bytes": 703,
+      "payload_json_bytes": 395,
+      "event_claim_json_bytes": 73
+    },
+    {
+      "event_type": "credential-compromise",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/credential-compromise",
+      "jwt_bytes": 790,
+      "payload_json_bytes": 460,
+      "event_claim_json_bytes": 136
+    },
+    {
+      "event_type": "opt-in",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/opt-in",
+      "jwt_bytes": 686,
+      "payload_json_bytes": 382,
+      "event_claim_json_bytes": 73
+    },
+    {
+      "event_type": "opt-out-initiated",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/opt-out-initiated",
+      "jwt_bytes": 700,
+      "payload_json_bytes": 393,
+      "event_claim_json_bytes": 73
+    },
+    {
+      "event_type": "opt-out-cancelled",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/opt-out-cancelled",
+      "jwt_bytes": 700,
+      "payload_json_bytes": 393,
+      "event_claim_json_bytes": 73
+    },
+    {
+      "event_type": "opt-out-effective",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/opt-out-effective",
+      "jwt_bytes": 700,
+      "payload_json_bytes": 393,
+      "event_claim_json_bytes": 73
+    },
+    {
+      "event_type": "recovery-activated",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/recovery-activated",
+      "jwt_bytes": 702,
+      "payload_json_bytes": 394,
+      "event_claim_json_bytes": 73
+    },
+    {
+      "event_type": "recovery-information-changed",
+      "profile": "native",
+      "uri": "https://schemas.openid.net/secevent/risc/event-type/recovery-information-changed",
+      "jwt_bytes": 715,
+      "payload_json_bytes": 404,
+      "event_claim_json_bytes": 73
+    },
+    {
+      "event_type": "device-compromise",
+      "profile": "custom",
+      "uri": "https://schemas.openid.net/secevent/auto/event-type/device-compromise",
+      "jwt_bytes": 698,
+      "payload_json_bytes": 391,
+      "event_claim_json_bytes": 71
+    },
+    {
+      "event_type": "bus-authentication-anomaly",
+      "profile": "custom",
+      "uri": "https://schemas.openid.net/secevent/auto/event-type/bus-authentication-anomaly",
+      "jwt_bytes": 779,
+      "payload_json_bytes": 452,
+      "event_claim_json_bytes": 123
+    },
+    {
+      "event_type": "ids-security-event",
+      "profile": "custom",
+      "uri": "https://schemas.openid.net/secevent/auto/event-type/ids-security-event",
+      "jwt_bytes": 690,
+      "payload_json_bytes": 385,
+      "event_claim_json_bytes": 64
+    },
+    {
+      "event_type": "v2x-misbehavior-notice",
+      "profile": "custom",
+      "uri": "https://schemas.openid.net/secevent/auto/event-type/v2x-misbehavior-notice",
+      "jwt_bytes": 684,
+      "payload_json_bytes": 381,
+      "event_claim_json_bytes": 56
+    },
+    {
+      "event_type": "credential-expiring",
+      "profile": "custom",
+      "uri": "https://schemas.openid.net/secevent/auto/event-type/credential-expiring",
+      "jwt_bytes": 712,
+      "payload_json_bytes": 402,
+      "event_claim_json_bytes": 80
+    }
+  ]
+}

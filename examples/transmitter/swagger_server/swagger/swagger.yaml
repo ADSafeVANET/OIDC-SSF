@@ -1028,6 +1028,11 @@ components:
           - opt-out-effective
           - recovery-activated
           - recovery-information-changed
+          - device-compromise
+          - bus-authentication-anomaly
+          - ids-security-event
+          - v2x-misbehavior-notice
+          - credential-expiring
         subject:
           allOf:
           - $ref: '#/components/schemas/Subject'

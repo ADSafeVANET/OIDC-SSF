@@ -111,7 +111,18 @@ class TransmitterClient:
                     'endpoint_url': endpoint_url,
                 },
                 'events_requested': [
-                    'https://schemas.openid.net/secevent/risc/event-type/credential-compromise',
+                    'https://schemas.openid.net/secevent/risc/event-type/'
+                    'credential-compromise',
+                    'https://schemas.openid.net/secevent/auto/event-type/'
+                    'device-compromise',
+                    'https://schemas.openid.net/secevent/auto/event-type/'
+                    'bus-authentication-anomaly',
+                    'https://schemas.openid.net/secevent/auto/event-type/'
+                    'ids-security-event',
+                    'https://schemas.openid.net/secevent/auto/event-type/'
+                    'v2x-misbehavior-notice',
+                    'https://schemas.openid.net/secevent/auto/event-type/'
+                    'credential-expiring',
                 ]
             },
             headers=self.auth,

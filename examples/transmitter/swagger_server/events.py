@@ -14,6 +14,8 @@ from swagger_server.models import Status, Subject
 CAEP_BASE_URI = "https://schemas.openid.net/secevent/caep/event-type"
 RISC_BASE_URI = "https://schemas.openid.net/secevent/risc/event-type"
 
+AUTO_BASE_URI = "https://schemas.openid.net/secevent/auto/event-type"
+
 # Enums
 
 
@@ -51,6 +53,28 @@ class CredentialType(Enum):
 class DeviceStatus(Enum):
     compliant = 'compliant'
     not_compliant = 'not-compliant'
+
+
+class DeviceIntegrityStatus(Enum):
+    suspected = 'suspected'
+    confirmed = 'confirmed'
+
+
+class DeviceType(Enum):
+    ecu = 'ecu'
+    gateway = 'gateway'
+    obu = 'obu'
+    rsu = 'rsu'
+
+
+class BusAuthenticationFailureCategory(Enum):
+    mac = 'mac'
+    freshness = 'freshness'
+
+
+class BusAuthenticationMechanism(Enum):
+    secoc = 'secoc'
+    cansec = 'cansec'
 
 
 class AccountDisabledReason(Enum):
@@ -191,6 +215,56 @@ class DeviceComplianceChange(CAEPEvent):
     previous_status: DeviceStatus = DeviceStatus.not_compliant
 
 
+class AutoEvent(Event):
+    # use this, can't use init
+    # https://stackoverflow.com/questions/63616798/
+    # pydantic-how-to-pass-the-default-value-to-a-variable-if-none-was-passed
+    event_timestamp: Optional[int] = Field(
+        default_factory=lambda: int(time.time()))
+
+
+class DeviceCompromise(AutoEvent):
+    # class variable shared by all instances
+    __uri__ = f"{AUTO_BASE_URI}/device-compromise"
+    status: DeviceIntegrityStatus = DeviceIntegrityStatus.suspected
+    device_type: DeviceType = DeviceType.ecu
+
+
+class BusAuthenticationAnomaly(AutoEvent):
+    # class variable shared by all instances
+    __uri__ = f"{AUTO_BASE_URI}/bus-authentication-anomaly"
+    failure_category: BusAuthenticationFailureCategory = (
+        BusAuthenticationFailureCategory.mac
+    )
+    mechanism: BusAuthenticationMechanism = (
+        BusAuthenticationMechanism.secoc
+    )
+    occurrences: int = 1
+    observation_window_seconds: int = 60
+
+
+class IdsSecurityEvent(AutoEvent):
+    # class variable shared by all instances
+    __uri__ = f"{AUTO_BASE_URI}/ids-security-event"
+    sev_id: int = 0
+    severity: int = 1
+    count: int = 1
+
+
+class V2XMisbehaviorNotice(AutoEvent):
+    # class variable shared by all instances
+    __uri__ = f"{AUTO_BASE_URI}/v2x-misbehavior-notice"
+    category: int = 0
+    severity: int = 1
+
+
+class CredentialExpiring(AutoEvent):
+    # class variable shared by all instances
+    __uri__ = f"{AUTO_BASE_URI}/credential-expiring"
+    credential_type: CredentialType = CredentialType.x509
+    expiry_time: int = Field(default_factory=lambda: int(time.time()))
+
+
 class Events(BaseModel):
     # SSF
     verification: Optional[VerificationEvent] = Field(
@@ -237,6 +311,18 @@ class Events(BaseModel):
         alias=RecoveryActivated.__uri__)
     recovery_information_changed: Optional[RecoveryInformationChanged] = Field(
         alias=RecoveryInformationChanged.__uri__)
+
+    # AUTO
+    device_compromise: Optional[DeviceCompromise] = Field(
+        alias=DeviceCompromise.__uri__)
+    bus_authentication_anomaly: Optional[BusAuthenticationAnomaly] = Field(
+        alias=BusAuthenticationAnomaly.__uri__)
+    ids_security_event: Optional[IdsSecurityEvent] = Field(
+        alias=IdsSecurityEvent.__uri__)
+    v2x_misbehavior_notice: Optional[V2XMisbehaviorNotice] = Field(
+        alias=V2XMisbehaviorNotice.__uri__)
+    credential_expiring: Optional[CredentialExpiring] = Field(
+        alias=CredentialExpiring.__uri__)
 
     def get_subject(self) -> Subject:
         """
@@ -301,4 +387,9 @@ SUPPORTED_EVENTS = [
     OptOutEffective.__uri__,
     RecoveryActivated.__uri__,
     RecoveryInformationChanged.__uri__,
+    DeviceCompromise.__uri__,
+    BusAuthenticationAnomaly.__uri__,
+    IdsSecurityEvent.__uri__,
+    V2XMisbehaviorNotice.__uri__,
+    CredentialExpiring.__uri__,
 ]

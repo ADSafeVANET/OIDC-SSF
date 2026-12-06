@@ -11,7 +11,9 @@ from swagger_server.events import (
     AccountDisabled, AccountEnabled, AccountPurged, IdentifierChanged,
     IdentifierRecycled, CredentialCompromise, OptIn, OptOutCancelled,
     OptOutEffective, OptOutInitiated, RecoveryActivated,
-    RecoveryInformationChanged
+    RecoveryInformationChanged, AutoEvent, DeviceCompromise,
+    BusAuthenticationAnomaly, IdsSecurityEvent, V2XMisbehaviorNotice,
+    CredentialExpiring
 )
 from swagger_server.models import (
    Subject, EventType
@@ -36,6 +38,11 @@ event_type_map = {
     EventType.opt_out_effective: OptOutEffective,
     EventType.recovery_activated: RecoveryActivated,
     EventType.recovery_information_changed: RecoveryInformationChanged,
+    EventType.device_compromise: DeviceCompromise,
+    EventType.bus_authentication_anomaly: BusAuthenticationAnomaly,
+    EventType.ids_security_event: IdsSecurityEvent,
+    EventType.v2x_misbehavior_notice: V2XMisbehaviorNotice,
+    EventType.credential_expiring: CredentialExpiring,
 }
 
 
@@ -43,10 +50,13 @@ def generate_security_event(event_type: EventType,
                             subject: Subject) -> SecurityEvent:
     event_class = event_type_map[event_type]
     event_attribute_name = event_type.name
+    event_kwargs = (
+        {} if issubclass(event_class, AutoEvent) else {"subject": subject}
+    )
     security_event = {
         "sub_id": subject,
         "events": {
-            event_attribute_name: event_class(subject=subject),
+            event_attribute_name: event_class(**event_kwargs),
         }
     }
     return SecurityEvent.parse_obj(security_event)

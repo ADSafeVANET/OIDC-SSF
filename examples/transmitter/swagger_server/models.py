@@ -154,6 +154,11 @@ class EventType(Enum):
     opt_out_effective = 'opt-out-effective'
     recovery_activated = 'recovery-activated'
     recovery_information_changed = 'recovery-information-changed'
+    device_compromise = 'device-compromise'
+    bus_authentication_anomaly = 'bus-authentication-anomaly'
+    ids_security_event = 'ids-security-event'
+    v2x_misbehavior_notice = 'v2x-misbehavior-notice'
+    credential_expiring = 'credential-expiring'
 
 
 class PollParameters(BaseModel):

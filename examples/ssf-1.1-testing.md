@@ -94,11 +94,9 @@ response uses the RFC 8936 shape (`sets` keyed by `jti`, plus `moreAvailable`).
 
 A simple subject can be used as the top-level `sub_id`:
 
-```json
-{
-  "sub_id": {
-    "format": "email",
-    "email": "user@example.com"
+
+A simple subject can be used as the top-level `sub_id`:
+
   }
 }
 ```
